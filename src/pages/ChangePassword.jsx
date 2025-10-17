@@ -1,25 +1,28 @@
-import React, { useState } from "react";
+import React from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-} from "@/components/ui/card";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import useAuthStore from "@/store/auth.store";
 import { useNavigate } from "react-router-dom";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { ChangePasswordSchema } from "@/schemas/usersSchema.js";
 
 const ChangePassword = () => {
   const { changePassword, isLoading } = useAuthStore();
-  const [email, setEmail] = useState("");
   const navigate = useNavigate();
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!email) return toast.error("Please enter your registered email");
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
+    resolver: zodResolver(ChangePasswordSchema),
+  });
+
+  const handleSubmitPassword = async (data) => {
+    const { email } = data;
 
     const res = await changePassword(email);
     if (res.success) {
@@ -42,7 +45,7 @@ const ChangePassword = () => {
         </CardHeader>
 
         <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit(handleSubmitPassword)} className="space-y-4">
             <div>
               <label
                 htmlFor="email"
@@ -54,10 +57,12 @@ const ChangePassword = () => {
                 id="email"
                 type="email"
                 placeholder="you@example.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                {...register("email")} // Register input with React Hook Form
                 className="focus:ring-2 focus:ring-gray-700"
               />
+              {errors.email && (
+                <span className="text-red-500 text-sm">{errors.email.message}</span>
+              )}
             </div>
 
             <Button type="submit" className="w-full mt-2" disabled={isLoading}>
