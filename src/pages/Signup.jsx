@@ -42,19 +42,27 @@ const Signup = () => {
   };
 
   return (
-    <div className="flex justify-center items-center h-screen bg-gray-100">
-      <Card className="w-[400px]">
-        <CardContent>
+    <div className="flex justify-center items-center min-h-screen bg-gray-50 px-4 sm:px-6 lg:px-8">
+      <Card className="w-full max-w-md shadow-lg border border-gray-200 rounded-2xl bg-white">
+        <CardContent className="p-6 sm:p-8">
+          <h2 className="text-center text-2xl sm:text-3xl font-semibold text-[#02066F] mb-6">
+            Create Your Account
+          </h2>
+
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
               <FormField
                 control={form.control}
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Name</FormLabel>
+                    <FormLabel className="text-gray-700">Full Name</FormLabel>
                     <FormControl>
-                      <Input placeholder="Enter your name" {...field} />
+                      <Input
+                        placeholder="Enter your name"
+                        {...field}
+                        className="rounded-lg focus:ring-2 focus:ring-[#02066F]"
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -66,9 +74,16 @@ const Signup = () => {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Email</FormLabel>
+                    <FormLabel className="text-gray-700">
+                      Email Address
+                    </FormLabel>
                     <FormControl>
-                      <Input placeholder="Enter your email" {...field} />
+                      <Input
+                        type="email"
+                        placeholder="Enter your email"
+                        {...field}
+                        className="rounded-lg focus:ring-2 focus:ring-[#02066F]"
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -80,12 +95,13 @@ const Signup = () => {
                 name="password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Password</FormLabel>
+                    <FormLabel className="text-gray-700">Password</FormLabel>
                     <FormControl>
                       <Input
                         type="password"
                         placeholder="Enter your password"
                         {...field}
+                        className="rounded-lg focus:ring-2 focus:ring-[#02066F]"
                       />
                     </FormControl>
                     <FormMessage />
@@ -95,11 +111,21 @@ const Signup = () => {
 
               <Button
                 type="submit"
-                className="w-full"
+                className="w-full mt-4 bg-[#02066F] hover:bg-[#04127A] text-white font-semibold rounded-lg py-2.5 transition-all"
                 disabled={form.formState.isSubmitting}
               >
                 {form.formState.isSubmitting ? "Signing up..." : "Sign Up"}
               </Button>
+
+              <p className="text-center text-sm text-gray-500 mt-3">
+                Already have an account?{" "}
+                <span
+                  className="text-[#02066F] font-medium cursor-pointer hover:underline"
+                  onClick={() => navigate("/login")}
+                >
+                  Log in
+                </span>
+              </p>
             </form>
           </Form>
         </CardContent>
