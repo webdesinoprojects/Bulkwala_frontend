@@ -6,6 +6,7 @@ import { useAuthStore } from "@/store/auth.store";
 import ScrollToTop from "../ScrollToTop";
 import SignupPopup from "../SignupPopup";
 import WhatsAppFloatingButton from "../WhatsAppFloatingButton";
+import RouteSeo from "../RouteSeo";
 
 const Mainlayout = () => {
   const { user } = useAuthStore();
@@ -19,6 +20,7 @@ const Mainlayout = () => {
   return (
     <div className="w-full max-w-[100vw] overflow-x-hidden">
       <ScrollToTop />
+      <RouteSeo />
       {!isAdminPanel && <Navbar />}
 
       <Outlet />

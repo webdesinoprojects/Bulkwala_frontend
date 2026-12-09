@@ -1,0 +1,186 @@
+// Shared SEO helpers: titles, descriptions and schema.org JSON-LD builders.
+
+export const SITE_URL = "https://bulkwala.com";
+export const SITE_NAME = "Bulkwala";
+export const LOGO_URL = `${SITE_URL}/assets/logo.png`;
+
+const TITLE_MAX = 60;
+const DESCRIPTION_MAX = 155;
+
+export const ORGANIZATION = {
+  name: SITE_NAME,
+  url: SITE_URL,
+  logo: LOGO_URL,
+  telephone: "+91-9310701078",
+  email: "support@bulkwala.com",
+  sameAs: [
+    "https://www.facebook.com/share/1BBdHy5oGh/",
+    "https://www.instagram.com/bulkwala01",
+    "https://x.com/bulkwala1",
+    "https://www.youtube.com/@bulkwala01",
+  ],
+};
+
+export function absoluteUrl(path = "/") {
+  return new URL(path, SITE_URL).href;
+}
+
+// Collapse whitespace and strip any HTML tags from free text.
+export function cleanText(text = "") {
+  return String(text)
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+// Cut text at a word boundary so it fits within max characters.
+export function truncate(text = "", max = DESCRIPTION_MAX) {
+  const clean = cleanText(text);
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${(lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).replace(
+    /[\s,.;:–-]+$/,
+    ""
+  )}…`;
+}
+
+// Consistent title case for product names without breaking brand casing:
+// lower-case words and long ALL-CAPS words are capitalised; mixed-case
+// words (iPhone, OnePlus) and short acronyms (USB, 5G, HD) are kept.
+export function toTitleCase(text = "") {
+  const small = new Set(["a", "an", "and", "for", "in", "of", "on", "or", "the", "to", "with"]);
+  return cleanText(text)
+    .split(" ")
+    .map((word, index) => {
+      if (!/[a-z]/i.test(word)) return word;
+      const isLower = word === word.toLowerCase();
+      const isUpper = word === word.toUpperCase();
+      if (isLower) {
+        if (index > 0 && small.has(word)) return word;
+        return word.charAt(0).toUpperCase() + word.slice(1);
+      }
+      if (isUpper && /^[A-Z]{5,}$/.test(word)) {
+        return word.charAt(0) + word.slice(1).toLowerCase();
+      }
+      return word;
+    })
+    .join(" ");
+}
+
+export function formatPageTitle(name, suffix = ` | ${SITE_NAME}`) {
+  const base = cleanText(name);
+  if (base.length + suffix.length <= TITLE_MAX) return `${base}${suffix}`;
+  return `${truncate(base, TITLE_MAX - suffix.length)}${suffix}`;
+}
+
+export function getSellingPrice(product) {
+  const price = Number(product?.price) || 0;
+  const discount = Number(product?.discountPrice) || 0;
+  return discount > 0 && discount < price ? discount : price;
+}
+
+export function productTitle(product) {
+  const name = toTitleCase(product?.title);
+  const longSuffix = ` – Wholesale Price | ${SITE_NAME}`;
+  if (name.length + longSuffix.length <= TITLE_MAX) return `${name}${longSuffix}`;
+  return formatPageTitle(name);
+}
+
+export function productDescription(product) {
+  const name = toTitleCase(product?.title);
+  const price = getSellingPrice(product);
+  const lead = price
+    ? `Buy ${name} at wholesale price ₹${price} on ${SITE_NAME}.`
+    : `Buy ${name} at wholesale price on ${SITE_NAME}.`;
+  const detail = cleanText(product?.description);
+  return truncate(detail ? `${lead} ${detail}` : `${lead} Bulk orders, fast delivery across India.`);
+}
+
+export function organizationJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: ORGANIZATION.name,
+    url: ORGANIZATION.url,
+    logo: ORGANIZATION.logo,
+    email: ORGANIZATION.email,
+    telephone: ORGANIZATION.telephone,
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: ORGANIZATION.telephone,
+      email: ORGANIZATION.email,
+      contactType: "customer service",
+      areaServed: "IN",
+      availableLanguage: ["en", "hi"],
+    },
+    sameAs: ORGANIZATION.sameAs,
+  };
+}
+
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE_NAME,
+    url: SITE_URL,
+  };
+}
+
+// items: [{ name, path }] in order from Home to the current page.
+export function breadcrumbJsonLd(items) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
+  };
+}
+
+export function productJsonLd(product) {
+  const url = absoluteUrl(`/product/${product.slug}`);
+  const images = (product.images || []).filter(Boolean);
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: toTitleCase(product.title),
+    url,
+    image: images.length ? images : [LOGO_URL],
+    description: truncate(product.description || product.title, 500),
+    offers: {
+      "@type": "Offer",
+      url,
+      priceCurrency: "INR",
+      price: String(getSellingPrice(product)),
+      availability:
+        Number(product.stock) > 0
+          ? "https://schema.org/InStock"
+          : "https://schema.org/OutOfStock",
+      itemCondition: "https://schema.org/NewCondition",
+      seller: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    },
+  };
+
+  if (product.sku) data.sku = product.sku;
+  if (product.manufacturerName) {
+    data.brand = { "@type": "Brand", name: product.manufacturerName };
+  }
+  if (product.category?.name) data.category = product.category.name;
+
+  // Only real reviews: AggregateRating is added once reviews exist.
+  const reviewCount = Number(product.totalReviews) || 0;
+  const rating = Number(product.averageRating) || 0;
+  if (reviewCount > 0 && rating > 0) {
+    data.aggregateRating = {
+      "@type": "AggregateRating",
+      ratingValue: rating.toFixed(1),
+      reviewCount,
+    };
+  }
+
+  return data;
+}

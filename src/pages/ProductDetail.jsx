@@ -23,6 +23,14 @@ import useCartStore from "@/store/cart.store";
 import { useWishlistStore } from "@/store/wishlist.store";
 import useAuthStore from "@/store/auth.store";
 import NotFound from "./NotFound";
+import Seo from "@/components/Seo";
+import {
+  breadcrumbJsonLd,
+  productDescription,
+  productJsonLd,
+  productTitle,
+  toTitleCase,
+} from "@/lib/seo";
 
 const ProductDetail = () => {
   const { slug } = useParams();
@@ -158,6 +166,23 @@ const ProductDetail = () => {
   }
 
   const product = singleProduct;
+  const displayTitle = toTitleCase(product.title);
+  const productPath = `/product/${product.slug || slug}`;
+  const productSeo = {
+    title: productTitle(product),
+    description: productDescription(product),
+    canonical: productPath,
+    image: product.images?.[0],
+    type: "product",
+    jsonLd: [
+      productJsonLd({ ...product, slug: product.slug || slug }),
+      breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Products", path: "/products" },
+        { name: displayTitle, path: productPath },
+      ]),
+    ],
+  };
 
   const handleAddToWishlist = async () => {
     try {
@@ -267,6 +292,7 @@ const ProductDetail = () => {
 
   return (
     <section className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100 py-10">
+      <Seo {...productSeo} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10">
         <div className="flex flex-col items-center">
           {/* BIG IMAGE SECTION */}
@@ -274,7 +300,7 @@ const ProductDetail = () => {
             {selectedMedia?.type === "image" && (
               <img
                 src={selectedMedia.url}
-                alt={product.title}
+                alt={displayTitle}
                 className="max-h-full max-w-full object-contain"
               />
             )}
@@ -297,6 +323,8 @@ const ProductDetail = () => {
               <img
                 key={i}
                 src={img}
+                alt={`${displayTitle} – image ${i + 1}`}
+                loading="lazy"
                 onClick={() => setSelectedMedia({ type: "image", url: img })}
                 className={`w-16 h-16 sm:w-20 sm:h-20 border rounded-md object-cover cursor-pointer 
       ${selectedMedia?.url === img ? "ring-2 ring-[#02066F]" : ""}`}
@@ -334,7 +362,7 @@ const ProductDetail = () => {
         <div className="flex flex-col justify-between space-y-6">
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">
-              {product.title}
+              {displayTitle}
             </h1>
             <p className="text-gray-600 mt-2 text-sm sm:text-base leading-relaxed">
               {product.description}

@@ -11,6 +11,12 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { Menu } from "lucide-react"; // for mobile sidebar toggle icon
 import Seo from "../components/Seo.jsx";
 import { seoContent } from "../lib/seoContent.js";
+import { breadcrumbJsonLd } from "../lib/seo.js";
+
+const productsJsonLd = breadcrumbJsonLd([
+  { name: "Home", path: "/" },
+  { name: "Products", path: "/products" },
+]);
 
 const Products = () => {
   const { products, fetchProducts, loading, error, total } =
@@ -87,7 +93,7 @@ const handleFilterChange = (key, value) => {
 
   return (
     <div className="flex flex-col h-screen">
-      <Seo {...seoContent.mobileCoverCategory} />
+      <Seo {...seoContent.mobileCoverCategory} jsonLd={productsJsonLd} />
 
       <div className="flex flex-1 overflow-hidden">
         {/* 🔹 Mobile Sidebar Toggle */}
@@ -207,9 +213,9 @@ const handleFilterChange = (key, value) => {
 
         {/* 🔹 Product Grid */}
         <main className="flex-1 overflow-y-auto p-4 sm:p-6 bg-gray-50 mt-14 lg:mt-0">
-          <h2 className="text-lg sm:text-xl md:text-2xl font-semibold text-gray-800 mb-4 sm:mb-6">
-            Products
-          </h2>
+          <h1 className="text-lg sm:text-xl md:text-2xl font-semibold text-gray-800 mb-4 sm:mb-6">
+            Wholesale Mobile Accessories
+          </h1>
 
           {loading ? (
             <p className="text-sm sm:text-base text-gray-500">
