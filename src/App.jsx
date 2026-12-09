@@ -28,6 +28,7 @@ import MyOrders from "./pages/Myorders";
 import Wishlist from "./pages/Wishlist";
 import OrderTrack from "./pages/OrderTrack";
 import SellerSignup from "./Seller/pages/SellerSignup";
+import NotFound from "./pages/NotFound";
 
 const ROLES = {
   ADMIN: "admin",
@@ -195,6 +196,12 @@ const App = createBrowserRouter([
             <SellerDashboard />
           </ProtectedRoutes>
         ),
+      },
+
+      // Fallback 404 Route
+      {
+        path: "*",
+        element: <NotFound />,
       },
     ],
   },

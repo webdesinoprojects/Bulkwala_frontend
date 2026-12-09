@@ -22,6 +22,7 @@ import { Separator } from "@/components/ui/separator";
 import useCartStore from "@/store/cart.store";
 import { useWishlistStore } from "@/store/wishlist.store";
 import useAuthStore from "@/store/auth.store";
+import NotFound from "./NotFound";
 
 const ProductDetail = () => {
   const { slug } = useParams();
@@ -30,8 +31,17 @@ const ProductDetail = () => {
 
   const { user } = useAuthStore();
   const { wishlist, toggleWishlist, fetchWishlist } = useWishlistStore();
-  const { singleProduct, getProductBySlug, products, fetchProducts, loading } =
-    useProductStore();
+  const {
+    singleProduct,
+    singleProductSlug,
+    singleProductLoading,
+    singleProductError,
+    productNotFound,
+    getProductBySlug,
+    products,
+    fetchProducts,
+    loading,
+  } = useProductStore();
   const { addToCart, setBuyNowProduct } = useCartStore();
   const { reviews, fetchReviews, addReview, deleteReview, updateReview } =
     useReviewStore();
@@ -58,8 +68,16 @@ const ProductDetail = () => {
 
   // ✅ Fetch product by slug when slug changes
   useEffect(() => {
+    setQuantity(1);
+    setIsAddedToCart(false);
+    setSelectedMedia(null);
+    setIsEditing(false);
+    setEditReviewId(null);
+    setSelectedRating(0);
+    reset();
+
     if (slug) {
-      getProductBySlug(slug);
+      getProductBySlug(slug).catch(() => {});
     }
   }, [slug]);
 
@@ -93,15 +111,50 @@ const ProductDetail = () => {
       setSelectedMedia({ type: "image", url: singleProduct.images[0] });
     } else if (singleProduct?.videos?.length > 0) {
       setSelectedMedia({ type: "video", url: singleProduct.videos[0] });
+    } else {
+      setSelectedMedia(null);
     }
   }, [singleProduct]);
 
-  if (loading || !singleProduct) {
+  const isPendingInitialFetch =
+    Boolean(slug) &&
+    singleProductSlug !== slug &&
+    !productNotFound &&
+    !singleProductError;
+
+  if (singleProductLoading || isPendingInitialFetch) {
     return (
       <div className="min-h-screen flex justify-center items-center text-gray-600">
         Loading Product details ...
       </div>
     );
+  }
+
+  if (productNotFound) {
+    return <NotFound variant="product" />;
+  }
+
+  if (singleProductError) {
+    return (
+      <div className="min-h-[60vh] flex flex-col justify-center items-center px-4 text-center gap-4">
+        <p className="text-red-600 font-medium">{singleProductError}</p>
+        <div className="flex gap-3">
+          <Button
+            onClick={() => slug && getProductBySlug(slug).catch(() => {})}
+            className="bg-[#02066F] text-white hover:bg-[#03108f]"
+          >
+            Try Again
+          </Button>
+          <Button variant="outline" onClick={() => navigate("/products")}>
+            Browse Products
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  if (!singleProduct) {
+    return <NotFound variant="product" />;
   }
 
   const product = singleProduct;
@@ -158,7 +211,7 @@ const ProductDetail = () => {
         setIsEditing(false);
         setEditReviewId(null);
         await fetchReviews(product._id);
-        await getProductBySlug(slug);
+        await getProductBySlug(slug, { silent: true }).catch(() => {});
       }
     } catch (error) {
       toast.error(
@@ -187,10 +240,18 @@ const ProductDetail = () => {
   };
 
   const handleDeleteReview = async (reviewId) => {
-    await deleteReview(product._id, reviewId);
-    toast.success("Review deleted successfully 🗑");
-    await fetchReviews(product._id);
-    await getProductBySlug(slug);
+    try {
+      await deleteReview(product._id, reviewId);
+      toast.success("Review deleted successfully 🗑");
+      await fetchReviews(product._id);
+      await getProductBySlug(slug, { silent: true }).catch(() => {});
+    } catch (error) {
+      toast.error(
+        error?.response?.data?.message ||
+          error?.message ||
+          "Failed to delete review"
+      );
+    }
   };
 
   const handleAddToCart = async () => {

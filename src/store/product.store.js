@@ -8,8 +8,14 @@ import {
 } from "@/services/product.service";
 import { create } from "zustand";
 
-export const useProductStore = create((set) => ({
+let latestDetailRequestId = 0;
+
+export const useProductStore = create((set, get) => ({
   singleProduct: null,
+  singleProductSlug: null,
+  singleProductLoading: false,
+  singleProductError: null,
+  productNotFound: false,
   products: [],
   topProducts: [],
   newlyLaunchedProducts: [],
@@ -156,13 +162,73 @@ export const useProductStore = create((set) => ({
     }
   },
 
-  getProductBySlug: async (slug) => {
-    set({ loading: true, error: null });
+  getProductBySlug: async (slug, options = {}) => {
+    const requestId = ++latestDetailRequestId;
+    const state = get();
+    const isSilentRefresh =
+      Boolean(options.silent) &&
+      state.singleProductSlug === slug &&
+      Boolean(state.singleProduct);
+
+    if (!isSilentRefresh) {
+      set({
+        singleProductLoading: true,
+        singleProductError: null,
+        singleProduct: null,
+        singleProductSlug: slug ?? null,
+        productNotFound: false,
+      });
+    }
+
     try {
       const product = await getProduct(slug);
-      set({ singleProduct: product, loading: false });
+      if (requestId !== latestDetailRequestId) {
+        return null;
+      }
+
+      if (!product) {
+        set({
+          singleProduct: null,
+          singleProductSlug: slug ?? null,
+          singleProductLoading: false,
+          singleProductError: null,
+          productNotFound: true,
+        });
+        return null;
+      }
+
+      set({
+        singleProduct: product,
+        singleProductSlug: slug ?? null,
+        singleProductLoading: false,
+        singleProductError: null,
+        productNotFound: false,
+      });
+      return product;
     } catch (error) {
-      set({ error: error.message, loading: false });
+      if (requestId !== latestDetailRequestId) {
+        return null;
+      }
+
+      const status = error?.response?.status;
+      const isNotFound = status === 404;
+      const message =
+        error?.response?.data?.message ||
+        error?.message ||
+        "Failed to load product";
+
+      if (isSilentRefresh) {
+        // Keep existing loaded product visible on transient background refresh failure
+        throw error;
+      }
+
+      set({
+        singleProduct: null,
+        singleProductSlug: slug ?? null,
+        productNotFound: isNotFound,
+        singleProductError: isNotFound ? null : message,
+        singleProductLoading: false,
+      });
       throw error;
     }
   },

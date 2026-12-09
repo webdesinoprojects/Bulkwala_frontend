@@ -9,6 +9,8 @@ import { Slider } from "@/components/ui/slider";
 import { cn } from "@/lib/utils";
 import { useNavigate, useLocation } from "react-router-dom";
 import { Menu } from "lucide-react"; // for mobile sidebar toggle icon
+import Seo from "../components/Seo.jsx";
+import { seoContent } from "../lib/seoContent.js";
 
 const Products = () => {
   const { products, fetchProducts, loading, error, total } =
@@ -85,6 +87,8 @@ const handleFilterChange = (key, value) => {
 
   return (
     <div className="flex flex-col h-screen">
+      <Seo {...seoContent.mobileCoverCategory} />
+
       <div className="flex flex-1 overflow-hidden">
         {/* 🔹 Mobile Sidebar Toggle */}
         <div className="lg:hidden fixed top-16 left-4 z-40">

@@ -7,6 +7,8 @@ import SubcategoryList from "../components/SubcategoryList.jsx";
 import PromoSection from "@/components/PromoSection.jsx";
 import RecentProductsCarousel from "@/components/RecentProductsCarousel.jsx";
 import TopProductsCarousel from "@/components/TopProductsCarousel.jsx";
+import Seo from "../components/Seo.jsx";
+import { seoContent } from "../lib/seoContent.js";
 
 export default function HomePage() {
   const [selectedCategory, setSelectedCategory] = useState(null);
@@ -19,6 +21,8 @@ export default function HomePage() {
   return (
     <div className="w-full max-w-[100vw] overflow-x-hidden bg-white">
       {/* 🔹 Category Navigation */}
+      <Seo {...seoContent.home} />
+
       <section className="w-full max-w-[100vw] mx-auto px-0 pt-3 pb-2 md:max-w-7xl md:px-4 md:py-8">
         <CategoryNav
           selectedCategory={selectedCategory}
