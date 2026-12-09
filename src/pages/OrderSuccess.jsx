@@ -1,7 +1,12 @@
 import React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { CheckCircle2, Download } from "lucide-react";
-import { generateInvoicePDF } from "../lib/invoiceGenerator";
+
+// jsPDF is large: load it only when the customer asks for an invoice.
+const downloadInvoice = async (data) => {
+  const { generateInvoicePDF } = await import("../lib/invoiceGenerator");
+  generateInvoicePDF(data);
+};
 
 const OrderSuccess = () => {
   const location = useLocation();
@@ -64,7 +69,7 @@ const OrderSuccess = () => {
 
         {/* DOWNLOAD INVOICE */}
         <button
-          onClick={() => generateInvoicePDF(orderData)}
+          onClick={() => downloadInvoice(orderData)}
           className="w-full flex items-center justify-center gap-2 bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition mb-3"
         >
           <Download size={18} />

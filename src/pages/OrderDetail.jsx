@@ -4,8 +4,13 @@ import { toast } from "sonner";
 import useOrderStore from "@/store/order.store";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { generateInvoicePDF } from "../lib/invoiceGenerator";
 import { Download } from "lucide-react";
+
+// jsPDF is large: load it only when the customer asks for an invoice.
+const downloadInvoice = async (data) => {
+  const { generateInvoicePDF } = await import("../lib/invoiceGenerator");
+  generateInvoicePDF(data);
+};
 
 const OrderDetail = () => {
   const { orderId } = useParams();
@@ -95,7 +100,7 @@ const OrderDetail = () => {
           </CardTitle>
           {/* DOWNLOAD INVOICE BUTTON */}
           <Button
-            onClick={() => generateInvoicePDF(order)}
+            onClick={() => downloadInvoice(order)}
             className="bg-green-600 hover:bg-green-700 text-white w-full sm:w-auto flex items-center gap-2"
           >
             <Download size={16} />
