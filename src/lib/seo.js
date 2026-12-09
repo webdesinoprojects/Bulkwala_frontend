@@ -39,7 +39,7 @@ export function truncate(text = "", max = DESCRIPTION_MAX) {
   if (clean.length <= max) return clean;
   const cut = clean.slice(0, max - 1);
   const lastSpace = cut.lastIndexOf(" ");
-  return `${(lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).replace(
+  return `${(lastSpace > max * 0.5 ? cut.slice(0, lastSpace) : cut).replace(
     /[\s,.;:–-]+$/,
     ""
   )}…`;
@@ -82,9 +82,22 @@ export function getSellingPrice(product) {
 }
 
 export function productTitle(product) {
-  const name = toTitleCase(product?.title);
+  // Names often end in a feature list ("... S26 Ultra | Soft Lining | Slim"):
+  // the part before the first " | " names the product.
+  const name = toTitleCase(product?.title).split(/\s+\|\s+/)[0];
   const longSuffix = ` – Wholesale Price | ${SITE_NAME}`;
   if (name.length + longSuffix.length <= TITLE_MAX) return `${name}${longSuffix}`;
+
+  // Too long: shorten the product words but keep "for <phone model>",
+  // so products that differ only by model do not share a title.
+  const budget = TITLE_MAX - ` | ${SITE_NAME}`.length;
+  const forAt = name.toLowerCase().lastIndexOf(" for ");
+  if (name.length > budget && forAt > 0) {
+    const headMax = Math.max(16, budget - (name.length - forAt));
+    const head = truncate(name.slice(0, forAt), headMax);
+    const target = truncate(name.slice(forAt + 1), budget - head.length - 1);
+    return `${head} ${target} | ${SITE_NAME}`;
+  }
   return formatPageTitle(name);
 }
 
