@@ -1,4 +1,26 @@
 User-agent: *
 Allow: /
 
+# Private, account and checkout pages (these also send noindex)
+Disallow: /admin
+Disallow: /seller
+Disallow: /cart
+Disallow: /payment
+Disallow: /order-success
+Disallow: /order/
+Disallow: /track/
+Disallow: /profile
+Disallow: /my-orders
+Disallow: /wishlist
+Disallow: /login
+Disallow: /signup
+Disallow: /verify/
+Disallow: /forgot-password
+Disallow: /reset-password/
+Disallow: /change-password
+
+# Backend and internal endpoints
+Disallow: /api/
+Disallow: /__seo/
+
 Sitemap: https://bulkwala.com/sitemap.xml
