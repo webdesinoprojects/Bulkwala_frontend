@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { useBannerStore } from "@/store/banner.store";
+import { optimizeImage } from "@/lib/image";
 
 function BannerCard({ banner, large = false }) {
   if (!banner) return null;
@@ -14,8 +15,9 @@ function BannerCard({ banner, large = false }) {
   return (
     <div className={large ? "" : "text-center"}>
       <img
-        src={imgSrc}
+        src={optimizeImage(imgSrc, large ? 1400 : 700)}
         alt={banner.title || "Banner"}
+        loading="lazy"
         className={
           large
             ? "aspect-[16/9] w-full rounded-lg bg-gray-50 object-contain shadow-md transition-all duration-300 hover:shadow-lg md:aspect-auto md:h-auto md:rounded-2xl md:object-cover"

@@ -3,6 +3,7 @@ import { useProductStore } from "@/store/product.store";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import { Link, useNavigate } from "react-router-dom";
+import { optimizeImage } from "@/lib/image";
 
 export default function TopProductsCarousel() {
   const { topProducts, fetchTopProducts, loading, error } = useProductStore();
@@ -84,11 +85,13 @@ export default function TopProductsCarousel() {
                 onClick={() => navigate(`/product/${product.slug}`)}
               >
                 <img
-                  src={
+                  src={optimizeImage(
                     product.images?.[0] ||
-                    "https://ik.imagekit.io/bulkwala/demo/default-product.png"
-                  }
+                    "https://ik.imagekit.io/bulkwala/demo/default-product.png",
+                    480
+                  )}
                   alt={product.title}
+                  loading="lazy"
                   className="
                     object-contain w-full h-full 
                     group-hover:scale-105 

@@ -150,26 +150,31 @@ export default function Footer() {
           <span className="text-[#02066F] font-medium">We accept:</span>
           <img
             src="https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg"
+            loading="lazy"
             alt="Visa"
             className="h-4 sm:h-5"
           />
           <img
             src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Mastercard_2019_logo.svg"
+            loading="lazy"
             alt="MasterCard"
             className="h-4 sm:h-5"
           />
           <img
             src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Rupay-Logo.png/960px-Rupay-Logo.png?20200811062726"
+            loading="lazy"
             alt="Rupay"
             className="h-4 sm:h-5 w-10 sm:w-12 object-cover"
           />
           <img
             src="https://upload.wikimedia.org/wikipedia/commons/6/6f/UPI_logo.svg"
+            loading="lazy"
             alt="UPI"
             className="h-4 sm:h-5"
           />
           <img
             src="https://upload.wikimedia.org/wikipedia/commons/2/24/Paytm_Logo_%28standalone%29.svg"
+            loading="lazy"
             alt="Paytm"
             className="h-4 sm:h-5"
           />

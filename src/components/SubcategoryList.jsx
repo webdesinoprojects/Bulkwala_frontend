@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from "react";
 import { useSubcategoryStore } from "@/store/subcategory.store";
 import { Link } from "react-router-dom";
+import { optimizeImage } from "@/lib/image";
 
 export default function SubcategoryList({ category }) {
   const { subcategories, fetchSubcategories, loading } = useSubcategoryStore();
@@ -109,8 +110,9 @@ export default function SubcategoryList({ category }) {
               "
             >
               <img
-                src={sub.img_url || sub.image}
+                src={optimizeImage(sub.img_url || sub.image, 200)}
                 alt={sub.name}
+                loading="lazy"
                 className="w-full h-full object-contain"
               />
             </div>

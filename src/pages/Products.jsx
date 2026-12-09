@@ -12,6 +12,7 @@ import { Menu } from "lucide-react"; // for mobile sidebar toggle icon
 import Seo from "../components/Seo.jsx";
 import { seoContent } from "../lib/seoContent.js";
 import { breadcrumbJsonLd } from "../lib/seo.js";
+import { optimizeImage } from "@/lib/image";
 
 const productsJsonLd = breadcrumbJsonLd([
   { name: "Home", path: "/" },
@@ -239,11 +240,13 @@ const handleFilterChange = (key, value) => {
                     {/* 🖼 Product Image */}
                     <div className="w-full h-40 sm:h-48 md:h-56 flex items-center justify-center bg-white rounded-md overflow-hidden">
                       <img
-                        src={
+                        src={optimizeImage(
                           product.images?.[0] ||
-                          "https://ik.imagekit.io/bulkwala/demo/default-product.png"
-                        }
+                          "https://ik.imagekit.io/bulkwala/demo/default-product.png",
+                          480
+                        )}
                         alt={product.title}
+                        loading="lazy"
                         className="max-h-full max-w-full object-contain transition-transform duration-300 hover:scale-105"
                       />
                     </div>

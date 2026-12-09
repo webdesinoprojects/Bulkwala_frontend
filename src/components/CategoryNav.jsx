@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useCategoryStore } from "@/store/category.store";
+import { optimizeImage } from "@/lib/image";
 
 export default function CategoryNav({ selectedCategory, onSelect }) {
   const { categories, fetchCategories, loading } = useCategoryStore();
@@ -77,7 +78,7 @@ export default function CategoryNav({ selectedCategory, onSelect }) {
               `}
             >
               <img
-                src={cat.img_url || cat.image}
+                src={optimizeImage(cat.img_url || cat.image, 160)}
                 alt={cat.name}
                 className="w-full h-full object-cover"
               />

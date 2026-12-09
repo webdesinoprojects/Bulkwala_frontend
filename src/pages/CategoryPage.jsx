@@ -14,6 +14,7 @@ import {
   toTitleCase,
   truncate,
 } from "@/lib/seo";
+import { optimizeImage } from "@/lib/image";
 
 const PAGE_SIZE = 24;
 const FALLBACK_IMAGE = "https://ik.imagekit.io/bulkwala/demo/default-product.png";
@@ -289,7 +290,7 @@ export default function CategoryPage({ type = "category" }) {
                       <CardContent>
                         <div className="w-full h-36 sm:h-48 flex items-center justify-center bg-white rounded-md overflow-hidden">
                           <img
-                            src={product.images?.[0] || FALLBACK_IMAGE}
+                            src={optimizeImage(product.images?.[0] || FALLBACK_IMAGE, 480)}
                             alt={productName}
                             loading="lazy"
                             className="max-h-full max-w-full object-contain"

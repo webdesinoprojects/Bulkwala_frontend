@@ -31,6 +31,7 @@ import {
   productTitle,
   toTitleCase,
 } from "@/lib/seo";
+import { optimizeImage } from "@/lib/image";
 
 const ProductDetail = () => {
   const { slug } = useParams();
@@ -367,7 +368,7 @@ const ProductDetail = () => {
             {product.images?.map((img, i) => (
               <img
                 key={i}
-                src={img}
+                src={optimizeImage(img, 160)}
                 alt={`${displayTitle} – image ${i + 1}`}
                 loading="lazy"
                 onClick={() => setSelectedMedia({ type: "image", url: img })}
@@ -705,8 +706,9 @@ const ProductDetail = () => {
                       {rev.images.map((img, i) => (
                         <img
                           key={i}
-                          src={img}
-                          alt={`review-${i}`}
+                          src={optimizeImage(img, 160)}
+                          alt={`Customer review photo ${i + 1}`}
+                          loading="lazy"
                           className="w-14 h-14 object-cover rounded-md"
                         />
                       ))}
@@ -742,8 +744,9 @@ const ProductDetail = () => {
                 >
                   <div className="w-full h-56 flex justify-center items-center bg-gray-50">
                     <img
-                      src={item.images?.[0]}
+                      src={optimizeImage(item.images?.[0], 480)}
                       alt={item.title}
+                      loading="lazy"
                       className="h-full object-contain"
                     />
                   </div>

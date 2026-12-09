@@ -7,6 +7,7 @@ import 'swiper/css/effect-fade';
 import { useState, useEffect } from 'react';
 import { useBannerStore } from '@/store/banner.store';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { optimizeImage } from "@/lib/image";
 
 export default function BannerSlider({ position = 'top' }) {
   const { banners, fetchactiveBanners, isLoading } = useBannerStore();
@@ -78,8 +79,9 @@ export default function BannerSlider({ position = 'top' }) {
               onClick={() => handleBannerClick(banner.ctaLink)}
             >
               <img
-                src={banner.url}
+                src={optimizeImage(banner.url, 1600)}
                 alt={banner.title || `banner-${idx}`}
+                loading={position === "bottom" || idx > 0 ? "lazy" : "eager"}
                 onError={() => handleImageError(banner.url)}
                 className="aspect-[16/9] w-full rounded-lg bg-gray-50 object-contain md:aspect-auto md:h-auto md:min-h-[350px] md:object-cover lg:min-h-[450px]"
               />
