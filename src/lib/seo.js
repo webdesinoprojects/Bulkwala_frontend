@@ -58,7 +58,8 @@ export function toTitleCase(text = "") {
       const isUpper = word === word.toUpperCase();
       if (isLower) {
         if (index > 0 && small.has(word)) return word;
-        return word.charAt(0).toUpperCase() + word.slice(1);
+        // Capitalise the first letter, even after "(" or a quote.
+        return word.replace(/[a-z]/, (letter) => letter.toUpperCase());
       }
       if (isUpper && /^[A-Z]{5,}$/.test(word)) {
         return word.charAt(0) + word.slice(1).toLowerCase();
@@ -95,6 +96,35 @@ export function productDescription(product) {
     : `Buy ${name} at wholesale price on ${SITE_NAME}.`;
   const detail = cleanText(product?.description);
   return truncate(detail ? `${lead} ${detail}` : `${lead} Bulk orders, fast delivery across India.`);
+}
+
+export function listNames(names) {
+  if (names.length <= 1) return names.join("");
+  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+}
+
+// Title for category/subcategory listing pages (max 60 characters).
+export function listingTitle(name, page = 1) {
+  const suffix = ` | ${SITE_NAME}`;
+  const options =
+    page > 1
+      ? [`${name} Wholesale – Page ${page}`, `${name} – Page ${page}`]
+      : [
+          `Buy ${name} Wholesale – Bulk Price in India`,
+          `${name} Wholesale – Bulk Price in India`,
+          `${name} Wholesale – Bulk Price`,
+          `${name} Wholesale`,
+        ];
+  const fit = options.find((option) => option.length + suffix.length <= TITLE_MAX);
+  return fit ? `${fit}${suffix}` : formatPageTitle(options[options.length - 1]);
+}
+
+// Meta description for listing pages (120-155 characters).
+export function listingDescription(name, childNames = []) {
+  const parts = [`Buy ${name} in bulk at wholesale prices on ${SITE_NAME}.`];
+  if (childNames.length) parts.push(`Shop ${listNames(childNames.slice(0, 4))}.`);
+  parts.push("Quality stock for retailers and mobile shops, with fast delivery across India.");
+  return truncate(parts.join(" "));
 }
 
 export function organizationJsonLd() {

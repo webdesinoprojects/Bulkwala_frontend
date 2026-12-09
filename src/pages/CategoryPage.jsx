@@ -9,20 +9,16 @@ import { getProducts } from "@/services/product.service";
 import {
   absoluteUrl,
   breadcrumbJsonLd,
-  formatPageTitle,
   getSellingPrice,
+  listNames,
+  listingDescription,
+  listingTitle,
   toTitleCase,
-  truncate,
 } from "@/lib/seo";
 import { optimizeImage } from "@/lib/image";
 
 const PAGE_SIZE = 24;
 const FALLBACK_IMAGE = "https://ik.imagekit.io/bulkwala/demo/default-product.png";
-
-function listNames(names) {
-  if (names.length <= 1) return names.join("");
-  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
-}
 
 // 100–200 word intro used when the category has no description of its own.
 function buildIntro({ name, parentName, childNames, total }) {
@@ -178,17 +174,10 @@ export default function CategoryPage({ type = "category" }) {
 
   const canonical = page > 1 ? `${basePath}?page=${page}` : basePath;
   const seo = {
-    title: formatPageTitle(
-      page > 1
-        ? `${name} Wholesale – Page ${page}`
-        : `${name} Wholesale – Bulk Price`
-    ),
-    description: truncate(
-      `Buy ${name} at wholesale prices on Bulkwala.${
-        children.length
-          ? ` Shop ${listNames(children.slice(0, 4).map((sub) => toTitleCase(sub.name)))}.`
-          : ""
-      } Bulk orders for retailers, fast delivery across India.`
+    title: listingTitle(name, page),
+    description: listingDescription(
+      name,
+      children.map((sub) => toTitleCase(sub.name))
     ),
     canonical,
     image: entity.img_url || entity.image,
