@@ -7,6 +7,7 @@ import { useProductStore } from "@/store/product.store";
 import { useOfferStore } from "@/store/offer.store";
 
 import { toast } from "sonner";
+import { CircleUserRound, Heart, LayoutGrid, LogOut, Menu, Mic, Search, ShoppingBag, ShoppingCart, X } from "lucide-react";
 
 export default function Navbar() {
   const { user, logout } = useAuthStore();
@@ -235,7 +236,7 @@ useEffect(() => {
                 className="mr-2 shrink-0 text-gray-500 hover:text-gray-700"
                 aria-label="Search"
               >
-                <ion-icon name="search-outline" class="text-xl"></ion-icon>
+                <Search className="w-5 h-5" aria-hidden="true" />
               </button>
               <input
                 ref={searchMobileRef}
@@ -247,13 +248,13 @@ useEffect(() => {
                   setSearchQuery(e.target.value);
                 }}
               />
-              <ion-icon
-                name={listening ? "mic" : "mic-outline"}
-                class={`text-xl ml-1.5 shrink-0 cursor-pointer transition-all ${
+              <Mic
+                className={`w-5 h-5 ml-1.5 shrink-0 cursor-pointer transition-all ${
                   listening ? "text-red-500 animate-pulse" : "text-gray-500"
                 }`}
+                aria-label="Voice search"
                 onClick={handleVoiceSearch}
-              ></ion-icon>
+              />
             </form>
             {searchQuery.trim() && (
               <div
@@ -293,7 +294,7 @@ useEffect(() => {
                 className="mr-2 text-gray-500 hover:text-gray-700"
                 aria-label="Search"
               >
-                <ion-icon name="search-outline" class="text-xl"></ion-icon>
+                <Search className="w-5 h-5" aria-hidden="true" />
               </button>
               <input
                 ref={searchRef}
@@ -318,13 +319,13 @@ onKeyDown={(e) => {
   }
 }}
               />
-              <ion-icon
-                name={listening ? "mic" : "mic-outline"}
-                class={`text-xl ml-2 cursor-pointer transition-all ${
+              <Mic
+                className={`w-5 h-5 ml-2 cursor-pointer transition-all ${
                   listening ? "text-red-500 animate-pulse" : "text-gray-500"
                 }`}
+                aria-label="Voice search"
                 onClick={handleVoiceSearch}
-              ></ion-icon>
+              />
             </form>
 
             {/* 🔽 Suggestion Dropdown */}
@@ -362,10 +363,11 @@ onKeyDown={(e) => {
               className="md:hidden flex items-center justify-center w-9 h-9 rounded-md border border-gray-300"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
-              <ion-icon
-                name={mobileMenuOpen ? "close" : "menu"}
-                class="text-2xl text-gray-800"
-              ></ion-icon>
+              {mobileMenuOpen ? (
+                <X className="w-6 h-6 text-gray-800" aria-hidden="true" />
+              ) : (
+                <Menu className="w-6 h-6 text-gray-800" aria-hidden="true" />
+              )}
             </button>
 
             {/* Desktop Icons */}
@@ -374,10 +376,7 @@ onKeyDown={(e) => {
                 to="/wishlist"
                 className="relative flex items-center space-x-1"
               >
-                <ion-icon
-                  name="heart-outline"
-                  className="text-xl text-[#02066F]"
-                ></ion-icon>
+                <Heart className="w-5 h-5 text-[#02066F]" aria-hidden="true" />
                 <span className="text-base text-[#02066F] font-medium">
                   Wishlist
                 </span>
@@ -398,10 +397,7 @@ onKeyDown={(e) => {
                   }
                 }}
               >
-                <ion-icon
-                  name="cart-outline"
-                  className="text-xl text-[#02066F]"
-                ></ion-icon>
+                <ShoppingCart className="w-5 h-5 text-[#02066F]" aria-hidden="true" />
                 <span className="text-base text-[#02066F] font-medium">
                   Cart
                 </span>
@@ -418,10 +414,7 @@ onKeyDown={(e) => {
                     onClick={() => setDropdownOpen(!dropdownOpen)}
                     className="flex items-center space-x-2 px-2 py-1 md:px-3 md:py-1 bg-gray-100 rounded-md hover:bg-gray-200 transition"
                   >
-                    <ion-icon
-                      name="person-circle-outline"
-                      class="text-xl text-[#02066F]"
-                    ></ion-icon>
+                    <CircleUserRound className="w-5 h-5 text-[#02066F]" aria-hidden="true" />
                     <span className="text-base text-[#02066F] font-medium">
                       {user.name}
                     </span>
@@ -525,10 +518,7 @@ onKeyDown={(e) => {
             <div className="mt-2 flex flex-col gap-2 border-t border-slate-200 pt-2 md:hidden">
               {/* ❤️ Wishlist */}
                <Link to="/wishlist" className="flex items-center gap-3 rounded-xl px-3 py-2 hover:bg-slate-100">
-                <ion-icon
-                  name="heart-outline"
-                  class="text-2xl text-[#02066F]"
-                ></ion-icon>
+                <Heart className="w-6 h-6 text-[#02066F]" aria-hidden="true" />
                 <span className="text-[#02066F] text-lg font-medium">
                   Wishlist
                 </span>
@@ -550,10 +540,7 @@ onKeyDown={(e) => {
                   }
                 }}
               >
-                <ion-icon
-                  name="cart-outline"
-                  class="text-2xl text-[#02066F]"
-                ></ion-icon>
+                <ShoppingCart className="w-6 h-6 text-[#02066F]" aria-hidden="true" />
                 <span className="text-[#02066F] text-lg font-medium">Cart</span>
                 {totalItems > 0 && (
                   <span className="ml-auto bg-red-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
@@ -569,10 +556,7 @@ onKeyDown={(e) => {
                     to="/profile"
                     className="flex items-center gap-3 rounded-xl px-3 py-2 text-[#02066F] text-lg font-medium hover:bg-slate-100"
                   >
-                    <ion-icon
-                      name="person-circle-outline"
-                      class="text-2xl"
-                    ></ion-icon>
+                    <CircleUserRound className="w-6 h-6" aria-hidden="true" />
                     My Profile
                   </Link>
 
@@ -581,7 +565,7 @@ onKeyDown={(e) => {
                       to="/my-orders"
                       className="flex items-center gap-3 rounded-xl px-3 py-2 text-[#02066F] text-lg font-medium hover:bg-slate-100"
                     >
-                      <ion-icon name="bag-outline" class="text-2xl"></ion-icon>
+                      <ShoppingBag className="w-6 h-6" aria-hidden="true" />
                       My Orders
                     </Link>
                   )}
@@ -591,7 +575,7 @@ onKeyDown={(e) => {
                       to={`/${user.role}`}
                       className="flex items-center gap-3 rounded-xl px-3 py-2 text-[#02066F] text-lg font-medium hover:bg-slate-100"
                     >
-                      <ion-icon name="grid-outline" class="text-2xl"></ion-icon>
+                      <LayoutGrid className="w-6 h-6" aria-hidden="true" />
                       Manage Dashboard
                     </Link>
                   )}
@@ -600,10 +584,7 @@ onKeyDown={(e) => {
                     onClick={handleLogout}
                     className="flex items-center gap-3 rounded-xl px-3 py-2 text-red-600 text-lg font-medium hover:bg-red-50"
                   >
-                    <ion-icon
-                      name="log-out-outline"
-                      class="text-2xl"
-                    ></ion-icon>
+                    <LogOut className="w-6 h-6" aria-hidden="true" />
                     Logout
                   </button>
                 </div>
