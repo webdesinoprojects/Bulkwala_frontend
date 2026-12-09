@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { Link, useParams, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { reviewSchema } from "@/schemas/reviewSchema";
@@ -178,7 +178,20 @@ const ProductDetail = () => {
       productJsonLd({ ...product, slug: product.slug || slug }),
       breadcrumbJsonLd([
         { name: "Home", path: "/" },
-        { name: "Products", path: "/products" },
+        product.category?.slug
+          ? {
+              name: toTitleCase(product.category.name),
+              path: `/category/${product.category.slug}`,
+            }
+          : { name: "Products", path: "/products" },
+        ...(product.subcategory?.slug
+          ? [
+              {
+                name: toTitleCase(product.subcategory.name),
+                path: `/subcategory/${product.subcategory.slug}`,
+              },
+            ]
+          : []),
         { name: displayTitle, path: productPath },
       ]),
     ],
@@ -293,6 +306,38 @@ const ProductDetail = () => {
   return (
     <section className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100 py-10">
       <Seo {...productSeo} />
+      {(product.category?.slug || product.subcategory?.slug) && (
+        <nav
+          aria-label="Breadcrumb"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-4 text-xs sm:text-sm text-gray-500"
+        >
+          <Link to="/" className="hover:text-[#02066F] hover:underline">
+            Home
+          </Link>
+          {product.category?.slug && (
+            <>
+              <span aria-hidden="true"> / </span>
+              <Link
+                to={`/category/${product.category.slug}`}
+                className="hover:text-[#02066F] hover:underline"
+              >
+                {toTitleCase(product.category.name)}
+              </Link>
+            </>
+          )}
+          {product.subcategory?.slug && (
+            <>
+              <span aria-hidden="true"> / </span>
+              <Link
+                to={`/subcategory/${product.subcategory.slug}`}
+                className="hover:text-[#02066F] hover:underline"
+              >
+                {toTitleCase(product.subcategory.name)}
+              </Link>
+            </>
+          )}
+        </nav>
+      )}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10">
         <div className="flex flex-col items-center">
           {/* BIG IMAGE SECTION */}
@@ -704,7 +749,13 @@ const ProductDetail = () => {
                   </div>
                   <div className="p-4 space-y-2">
                     <h3 className="font-semibold text-gray-800 truncate">
-                      {item.title}
+                      <Link
+                        to={`/product/${item.slug}`}
+                        onClick={(e) => e.stopPropagation()}
+                        className="hover:underline"
+                      >
+                        {item.title}
+                      </Link>
                     </h3>
                     <p className="text-sm text-gray-600 line-clamp-2">
                       {item.description}

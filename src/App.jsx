@@ -29,6 +29,7 @@ import Wishlist from "./pages/Wishlist";
 import OrderTrack from "./pages/OrderTrack";
 import SellerSignup from "./Seller/pages/SellerSignup";
 import NotFound from "./pages/NotFound";
+import CategoryPage from "./pages/CategoryPage";
 
 const ROLES = {
   ADMIN: "admin",
@@ -78,6 +79,14 @@ const App = createBrowserRouter([
       {
         path: "/product/:slug",
         element: <ProductDetail />,
+      },
+      {
+        path: "/category/:slug",
+        element: <CategoryPage key="category" type="category" />,
+      },
+      {
+        path: "/subcategory/:slug",
+        element: <CategoryPage key="subcategory" type="subcategory" />,
       },
       {
         path: "/terms-and-conditions",

@@ -37,19 +37,26 @@ export default function CategoryNav({ selectedCategory, onSelect }) {
         const isSelected = selectedCategory?._id === cat._id;
 
         return (
-          <div
+          // A real link so search engines can crawl category pages; a plain
+          // click still filters the home page in place.
+          <a
             key={cat._id}
+            href={cat.slug ? `/category/${cat.slug}` : undefined}
             className="
-              flex flex-col items-center 
-              min-w-[70px] 
-              md:min-w-[80px] 
-              cursor-pointer 
-              transition-all 
-              duration-200 
+              flex flex-col items-center
+              min-w-[70px]
+              md:min-w-[80px]
+              cursor-pointer
+              transition-all
+              duration-200
               active:scale-95
               snap-start
             "
-            onClick={() => onSelect(cat)}
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+              e.preventDefault();
+              onSelect(cat);
+            }}
           >
             <div
               className={`
@@ -86,7 +93,7 @@ export default function CategoryNav({ selectedCategory, onSelect }) {
             >
               {cat.name}
             </p>
-          </div>
+          </a>
         );
       })}
     </div>

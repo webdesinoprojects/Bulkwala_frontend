@@ -1,10 +1,9 @@
 import { useEffect, useMemo } from "react";
 import { useSubcategoryStore } from "@/store/subcategory.store";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 export default function SubcategoryList({ category }) {
   const { subcategories, fetchSubcategories, loading } = useSubcategoryStore();
-  const navigate = useNavigate();
 
   useEffect(() => {
     fetchSubcategories();
@@ -74,10 +73,12 @@ export default function SubcategoryList({ category }) {
         "
       >
         {filteredSubcategories.map((sub) => (
-          <div
+          <Link
             key={sub._id}
-            onClick={() =>
-              navigate(`/products?subcategory=${encodeURIComponent(sub.name)}`)
+            to={
+              sub.slug
+                ? `/subcategory/${sub.slug}`
+                : `/products?subcategory=${encodeURIComponent(sub.name)}`
             }
             className="
               flex flex-col items-center 
@@ -128,7 +129,7 @@ export default function SubcategoryList({ category }) {
             >
               {sub.name}
             </p>
-          </div>
+          </Link>
         ))}
       </div>
     </section>

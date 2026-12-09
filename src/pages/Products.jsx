@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { cn } from "@/lib/utils";
-import { useNavigate, useLocation } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { Menu } from "lucide-react"; // for mobile sidebar toggle icon
 import Seo from "../components/Seo.jsx";
 import { seoContent } from "../lib/seoContent.js";
@@ -250,7 +250,13 @@ const handleFilterChange = (key, value) => {
 
                     {/* 🏷 Title */}
                     <h3 className="truncate text-[#02066F] font-semibold mt-3 text-sm sm:text-base">
-                      {product.title}
+                      <Link
+                        to={`/product/${product.slug}`}
+                        onClick={(e) => e.stopPropagation()}
+                        className="hover:underline"
+                      >
+                        {product.title}
+                      </Link>
                     </h3>
 
                     {/* 💰 Final Selling Price */}

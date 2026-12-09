@@ -5,6 +5,13 @@ export const getCategories = async () => {
   return res.data.data;
 };
 
+export const getCategoryBySlug = async (slug) => {
+  const res = await axiosInstance.get(
+    `/api/category/${encodeURIComponent(slug)}`
+  );
+  return res.data.data;
+};
+
 export const createCategory = async (categoryData) => {
   const formData = new FormData();
   formData.append("name", categoryData.name);

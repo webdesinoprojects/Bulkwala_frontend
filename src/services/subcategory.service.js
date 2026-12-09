@@ -8,6 +8,13 @@ export const getSubcategories = async (params = {}) => {
   return res.data.data;
 };
 
+export const getSubcategoryBySlug = async (slug) => {
+  const res = await axiosInstance.get(
+    `/api/subcategory/${encodeURIComponent(slug)}`
+  );
+  return res.data.data;
+};
+
 export const createSubcategory = async (data) => {
   const formData = new FormData();
   formData.append("name", data.name);

@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { useProductStore } from "@/store/product.store";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 export default function RecentProductsCarousel() {
   const { newlyLaunchedProducts, fetchNewlyLaunchedProducts, loading, error } = useProductStore();
@@ -101,7 +101,13 @@ export default function RecentProductsCarousel() {
                 {/* 🔹 Product Info */}
                 <div className="p-3 sm:p-4 flex flex-col justify-between flex-grow">
                   <h3 className="text-sm sm:text-base font-semibold text-gray-800 line-clamp-1">
-                    {product.title}
+                    <Link
+                      to={`/product/${product.slug}`}
+                      onClick={(e) => e.stopPropagation()}
+                      className="hover:underline"
+                    >
+                      {product.title}
+                    </Link>
                   </h3>
                   <p className="text-xs sm:text-sm text-gray-500 line-clamp-2 mt-1">
                     {product.description?.slice(0, 60) || "No description"}
