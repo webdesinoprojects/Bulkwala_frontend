@@ -1,11 +1,11 @@
 import "./index.css";
+import { lazy, Suspense } from "react";
 import { createBrowserRouter } from "react-router-dom";
 import Mainlayout from "./components/layout/Mainlayout";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import VerificationPage from "./pages/VerificationPage";
-import AdminDashboard from "./Admin/pages/AdminDashboard";
 import Products from "./pages/Products";
 import ProtectedRoutes from "./components/ProtectedRoutes";
 import TermsAndConditions from "./requiredpages/Term&Condition";
@@ -13,7 +13,6 @@ import PrivacyPolicy from "./requiredpages/PrivacyPolicy";
 import ShippingPolicy from "./requiredpages/ShipingPolicy";
 import RefundAndReturnPolicy from "./requiredpages/Refund&ReturnPolicy";
 import Profile from "./pages/Profile";
-import SellerDashboard from "./Seller/pages/SellerDashboard";
 import Contact from "./pages/Contact";
 import About from "./pages/About";
 import ProductDetail from "./pages/ProductDetail";
@@ -27,9 +26,26 @@ import OrderDetail from "./pages/OrderDetail";
 import MyOrders from "./pages/Myorders";
 import Wishlist from "./pages/Wishlist";
 import OrderTrack from "./pages/OrderTrack";
-import SellerSignup from "./Seller/pages/SellerSignup";
 import NotFound from "./pages/NotFound";
 import CategoryPage from "./pages/CategoryPage";
+
+// Admin and seller panels are split into their own bundles so storefront
+// visitors (and search engines) do not download them.
+const AdminDashboard = lazy(() => import("./Admin/pages/AdminDashboard"));
+const SellerDashboard = lazy(() => import("./Seller/pages/SellerDashboard"));
+const SellerSignup = lazy(() => import("./Seller/pages/SellerSignup"));
+
+const withSuspense = (element) => (
+  <Suspense
+    fallback={
+      <div className="min-h-[60vh] flex justify-center items-center text-gray-600">
+        Loading...
+      </div>
+    }
+  >
+    {element}
+  </Suspense>
+);
 
 const ROLES = {
   ADMIN: "admin",
@@ -56,7 +72,7 @@ const App = createBrowserRouter([
       },
       {
         path: "become-seller",
-        element: <SellerSignup />,
+        element: withSuspense(<SellerSignup />),
       },
       {
         path: "verify/:userid",
@@ -192,7 +208,7 @@ const App = createBrowserRouter([
         path: "/admin",
         element: (
           <ProtectedRoutes allowedRoles={[ROLES.ADMIN]}>
-            <AdminDashboard />
+            {withSuspense(<AdminDashboard />)}
           </ProtectedRoutes>
         ),
       },
@@ -202,7 +218,7 @@ const App = createBrowserRouter([
         path: "/seller",
         element: (
           <ProtectedRoutes allowedRoles={[ROLES.SELLER]}>
-            <SellerDashboard />
+            {withSuspense(<SellerDashboard />)}
           </ProtectedRoutes>
         ),
       },
