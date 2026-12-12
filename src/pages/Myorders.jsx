@@ -86,6 +86,8 @@ const MyOrders = () => {
 
             <div className="flex items-center gap-3">
               <img
+                width="64"
+                height="64"
                 src={
                   order.products[0]?.product?.images?.[0] ||
                   "https://via.placeholder.com/60"
@@ -177,6 +179,8 @@ const MyOrders = () => {
 
                 <td className="px-4 py-3 flex items-center space-x-3">
                   <img
+                    width="40"
+                    height="40"
                     src={
                       order.products[0]?.product?.images?.[0] ||
                       "https://via.placeholder.com/60"

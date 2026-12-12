@@ -145,6 +145,8 @@ export default function SignupPopup() {
           </DialogDescription>
           <div className="flex items-center justify-between w-full max-w-sm">
             <img
+              width="80"
+              height="80"
               src="https://ik.imagekit.io/bulkwala/demo/bulkwala%20logo.jpg?updatedAt=1762595477453"
               alt="Bulkwala Logo"
               className="w-20 h-20 object-contain"
@@ -159,6 +161,8 @@ export default function SignupPopup() {
 
             {/* Cyfty Logo (smaller & grey tint) */}
             <img
+              width="80"
+              height="80"
               src="https://ik.imagekit.io/bulkwala/demo/cyfty%20logo.png?updatedAt=1762595451720"
               alt="Cyfty Logo"
               className="w-20 h-20 object-contain opacity-85 grayscale-[30%]"

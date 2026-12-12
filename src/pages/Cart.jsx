@@ -256,6 +256,8 @@ const Cart = () => {
                     {/* Left: Product Info */}
                     <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 w-full">
                       <img
+                        width="160"
+                        height="160"
                         src={
                           product.images?.[0] ||
                           "https://ik.imagekit.io/bulkwala/demo/default-product.png"

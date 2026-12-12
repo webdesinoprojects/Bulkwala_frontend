@@ -93,6 +93,8 @@ export default function Wishlist() {
             {/* Product Image */}
             <div className="w-full h-44 sm:h-48 flex items-center justify-center bg-gray-50 overflow-hidden">
               <img
+                width="192"
+                height="192"
                 src={product.images?.[0]}
                 alt={product.title}
                 className="object-contain w-full h-full transition-transform duration-300 group-hover:scale-105"

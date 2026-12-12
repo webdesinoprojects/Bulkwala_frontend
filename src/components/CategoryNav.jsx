@@ -78,6 +78,8 @@ export default function CategoryNav({ selectedCategory, onSelect }) {
               `}
             >
               <img
+                width="64"
+                height="64"
                 src={optimizeImage(cat.img_url || cat.image, 160)}
                 alt={cat.name}
                 className="w-full h-full object-cover"

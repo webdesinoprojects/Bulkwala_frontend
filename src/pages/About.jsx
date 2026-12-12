@@ -33,6 +33,8 @@ export default function About() {
    <div className="grid gap-4 sm:grid-cols-[1.08fr_0.92fr] sm:items-end">
      <div className="overflow-hidden rounded-3xl bg-white shadow-xl ring-1 ring-slate-200/70 lg:-translate-y-48">
    <img
+     width="910"
+     height="784"
      src="/about/premium-cases.png"
      alt="Premium mobile covers"
      className="aspect-[1.08/1] w-full object-cover"
@@ -53,6 +55,8 @@ export default function About() {
          </div>
 
          <img
+           width="836"
+           height="1259"
            src="/about/bear-case.png"
            alt="Cute phone case"
            className="mx-auto h-44 w-full object-contain sm:h-52 lg:h-56"

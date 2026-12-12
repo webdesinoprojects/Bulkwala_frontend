@@ -110,6 +110,8 @@ export default function SubcategoryList({ category }) {
               "
             >
               <img
+                width="80"
+                height="80"
                 src={optimizeImage(sub.img_url || sub.image, 200)}
                 alt={sub.name}
                 loading="lazy"

@@ -368,6 +368,8 @@ const ProductDetail = () => {
             {/* All Images */}
             {product.images?.map((img, i) => (
               <img
+                width="80"
+                height="80"
                 key={i}
                 src={optimizeImage(img, 160)}
                 alt={`${displayTitle} – image ${i + 1}`}
@@ -706,6 +708,8 @@ const ProductDetail = () => {
                     <div className="flex flex-wrap gap-2 mt-2">
                       {rev.images.map((img, i) => (
                         <img
+                          width="56"
+                          height="56"
                           key={i}
                           src={optimizeImage(img, 160)}
                           alt={`Customer review photo ${i + 1}`}

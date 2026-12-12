@@ -79,6 +79,8 @@ export default function BannerSlider({ position = 'top' }) {
               onClick={() => handleBannerClick(banner.ctaLink)}
             >
               <img
+                width="1600"
+                height="900"
                 src={optimizeImage(banner.url, 1600)}
                 alt={banner.title || `banner-${idx}`}
                 loading={position === "bottom" || idx > 0 ? "lazy" : "eager"}

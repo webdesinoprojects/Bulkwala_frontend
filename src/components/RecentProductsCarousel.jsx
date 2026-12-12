@@ -86,6 +86,8 @@ export default function RecentProductsCarousel() {
                   onClick={() => navigate(`/product/${product.slug}`)}
                 >
                   <img
+                    width="480"
+                    height="480"
                     src={optimizeImage(
                       product.images?.[0] ||
                       "https://ik.imagekit.io/bulkwala/demo/default-product.png",

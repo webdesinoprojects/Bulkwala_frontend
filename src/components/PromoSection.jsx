@@ -15,6 +15,8 @@ function BannerCard({ banner, large = false }) {
   return (
     <div className={large ? "" : "text-center"}>
       <img
+        width={large ? 1400 : 700}
+        height={large ? 788 : 200}
         src={optimizeImage(imgSrc, large ? 1400 : 700)}
         alt={banner.title || "Banner"}
         loading="lazy"

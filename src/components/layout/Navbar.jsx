@@ -219,6 +219,8 @@ useEffect(() => {
 <header className="sticky top-0 z-50 w-full max-w-[100vw] overflow-x-hidden border-b-2 border-b-slate-500 md:border-b md:border-slate-200 bg-white/90 backdrop-blur-xl">        <div className="mx-auto flex w-full max-w-[100vw] min-w-0 items-center justify-between gap-2 px-3 py-3 md:max-w-7xl md:gap-4 md:p-4">
           {/* 🧩 Logo - Left */}
 <img
+  width="80"
+  height="80"
   src="/bulkwala-logo.jpeg"
   alt="Bulkwala Logo"
   className="h-14 w-14 shrink-0 md:h-20 md:w-20 cursor-pointer object-contain"

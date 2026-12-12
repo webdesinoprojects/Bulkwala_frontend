@@ -149,7 +149,7 @@ export default function Footer() {
         <div className="flex items-center flex-wrap justify-center gap-3 sm:gap-4">
           <span className="text-[#02066F] font-medium">We accept:</span>
           <img
-            src="https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg"
+            src="/assets/visa-logo.png"
             loading="lazy"
             alt="Visa"
             className="h-4 sm:h-5"
@@ -161,6 +161,8 @@ export default function Footer() {
             className="h-4 sm:h-5"
           />
           <img
+            width="48"
+            height="20"
             src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Rupay-Logo.png/960px-Rupay-Logo.png?20200811062726"
             loading="lazy"
             alt="Rupay"

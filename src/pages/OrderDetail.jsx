@@ -221,6 +221,8 @@ const OrderDetail = () => {
             >
               <div className="flex items-center gap-4">
                 <img
+                  width="96"
+                  height="96"
                   src={
                     item.product?.images?.[0] ||
                     "https://via.placeholder.com/80"
