@@ -32,10 +32,14 @@ export default function HomePage() {
       {/* 🔹 Category Navigation */}
 
       <section className="w-full max-w-[100vw] mx-auto px-0 pt-3 pb-2 md:max-w-7xl md:px-4 md:py-8">
-        <CategoryNav
-          selectedCategory={selectedCategory}
-          onSelect={setSelectedCategory}
-        />
+        {/* min-heights = the loaded height at each breakpoint, so nothing
+            below jumps while categories / products are still loading */}
+        <div className="min-h-[98px] md:min-h-[130px] xl:min-h-[115px]">
+          <CategoryNav
+            selectedCategory={selectedCategory}
+            onSelect={setSelectedCategory}
+          />
+        </div>
       </section>
 
       {/* 🔹 Top Banner Slider - Only show if no category selected */}
@@ -54,12 +58,16 @@ export default function HomePage() {
 
       {/* 🔹 Subcategories */}
       <section className="w-full max-w-[100vw] mx-auto px-0 py-3 md:max-w-7xl md:px-4 md:py-5">
-        <SubcategoryList category={selectedCategory} />
+        <div className={selectedCategory ? "" : "min-h-[165px] sm:min-h-[185px] md:min-h-[233px]"}>
+          <SubcategoryList category={selectedCategory} />
+        </div>
       </section>
 
       {/* 🔹 Recent Products */}
       <section className="w-full max-w-[100vw] mx-auto px-0 py-3 md:max-w-7xl md:px-4 md:py-5">
-        <RecentProductsCarousel />
+        <div className="min-h-[335px] sm:min-h-[477px] md:min-h-[522px]">
+          <RecentProductsCarousel />
+        </div>
       </section>
 
       {/* 🔹 Promo Section (Mid Banners) */}

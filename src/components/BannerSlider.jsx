@@ -10,7 +10,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { optimizeImage } from "@/lib/image";
 
 export default function BannerSlider({ position = 'top' }) {
-  const { banners, fetchactiveBanners, isLoading } = useBannerStore();
+  const { banners, fetchactiveBanners, bannersLoaded } = useBannerStore();
   const [failedImages, setFailedImages] = useState(new Set());
 
   useEffect(() => {
@@ -38,6 +38,17 @@ export default function BannerSlider({ position = 'top' }) {
       console.warn(`Failed to load banner image: ${imgUrl}`);
     }
   };
+
+  // Until the banners arrive, keep the same space the first banner will take,
+  // so the sections below do not jump down when it appears (layout shift).
+  if (!bannersLoaded && validImages.length === 0) {
+    return (
+      <div
+        aria-hidden="true"
+        className="aspect-[16/9] w-full rounded-lg bg-gray-50 md:min-h-[350px] lg:min-h-[450px]"
+      />
+    );
+  }
 
   // Don't render if no valid images
   if (validImages.length === 0) {
@@ -82,6 +93,9 @@ export default function BannerSlider({ position = 'top' }) {
                 width="1600"
                 height="900"
                 src={optimizeImage(banner.url, 1600)}
+                srcSet={[640, 960, 1280, 1600].map((w) => `${optimizeImage(banner.url, w)} ${w}w`).join(", ")}
+                sizes="(min-width: 1280px) 1248px, 100vw"
+                fetchPriority={position === "top" && idx === 0 ? "high" : undefined}
                 alt={banner.title || `banner-${idx}`}
                 loading={position === "bottom" || idx > 0 ? "lazy" : "eager"}
                 onError={() => handleImageError(banner.url)}

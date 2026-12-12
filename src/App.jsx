@@ -3,29 +3,29 @@ import { lazy, Suspense } from "react";
 import { createBrowserRouter } from "react-router-dom";
 import Mainlayout from "./components/layout/Mainlayout";
 import Home from "./pages/Home";
-import Login from "./pages/Login";
-import Signup from "./pages/Signup";
-import VerificationPage from "./pages/VerificationPage";
+const Login = lazy(() => import("./pages/Login"));
+const Signup = lazy(() => import("./pages/Signup"));
+const VerificationPage = lazy(() => import("./pages/VerificationPage"));
 import Products from "./pages/Products";
 import ProtectedRoutes from "./components/ProtectedRoutes";
 import TermsAndConditions from "./requiredpages/Term&Condition";
 import PrivacyPolicy from "./requiredpages/PrivacyPolicy";
 import ShippingPolicy from "./requiredpages/ShipingPolicy";
 import RefundAndReturnPolicy from "./requiredpages/Refund&ReturnPolicy";
-import Profile from "./pages/Profile";
+const Profile = lazy(() => import("./pages/Profile"));
 import Contact from "./pages/Contact";
 import About from "./pages/About";
 import ProductDetail from "./pages/ProductDetail";
-import ChangePassword from "./pages/ChangePassword";
-import ResetPassword from "./pages/ResetPassword";
-import Cart from "./pages/Cart";
-import ForgotPassword from "./pages/ForgotPassword";
-import PaymentPage from "./pages/paymentPage";
-import OrderSuccess from "./pages/OrderSuccess";
-import OrderDetail from "./pages/OrderDetail";
-import MyOrders from "./pages/Myorders";
-import Wishlist from "./pages/Wishlist";
-import OrderTrack from "./pages/OrderTrack";
+const ChangePassword = lazy(() => import("./pages/ChangePassword"));
+const ResetPassword = lazy(() => import("./pages/ResetPassword"));
+const Cart = lazy(() => import("./pages/Cart"));
+const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
+const PaymentPage = lazy(() => import("./pages/paymentPage"));
+const OrderSuccess = lazy(() => import("./pages/OrderSuccess"));
+const OrderDetail = lazy(() => import("./pages/OrderDetail"));
+const MyOrders = lazy(() => import("./pages/Myorders"));
+const Wishlist = lazy(() => import("./pages/Wishlist"));
+const OrderTrack = lazy(() => import("./pages/OrderTrack"));
 import NotFound from "./pages/NotFound";
 import CategoryPage from "./pages/CategoryPage";
 
@@ -64,11 +64,11 @@ const App = createBrowserRouter([
       },
       {
         path: "login",
-        element: <Login />,
+        element: withSuspense(<Login />),
       },
       {
         path: "signup",
-        element: <Signup />,
+        element: withSuspense(<Signup />),
       },
       {
         path: "become-seller",
@@ -76,7 +76,7 @@ const App = createBrowserRouter([
       },
       {
         path: "verify/:userid",
-        element: <VerificationPage />,
+        element: withSuspense(<VerificationPage />),
       },
       {
         path: "/products",
@@ -124,27 +124,27 @@ const App = createBrowserRouter([
       // Authenticated Routes (Require Login)
       {
         path: "/change-password",
-        element: <ChangePassword />,
+        element: withSuspense(<ChangePassword />),
       },
       {
         path: "/reset-password/:userid/:token",
-        element: <ResetPassword />,
+        element: withSuspense(<ResetPassword />),
       },
       {
         path: "/forgot-password",
-        element: <ForgotPassword />,
+        element: withSuspense(<ForgotPassword />),
       },
 
       {
         path: "/cart",
-        element: <Cart />,
+        element: withSuspense(<Cart />),
       },
 
       {
         path: "/payment",
         element: (
           <ProtectedRoutes>
-            <PaymentPage />
+            {withSuspense(<PaymentPage />)}
           </ProtectedRoutes>
         ),
       },
@@ -153,7 +153,7 @@ const App = createBrowserRouter([
         path: "/order-success",
         element: (
           <ProtectedRoutes>
-            <OrderSuccess />
+            {withSuspense(<OrderSuccess />)}
           </ProtectedRoutes>
         ),
       },
@@ -164,7 +164,7 @@ const App = createBrowserRouter([
           <ProtectedRoutes
             allowedRoles={[ROLES.ADMIN, ROLES.SELLER, ROLES.CUSTOMER]}
           >
-            <Profile />
+            {withSuspense(<Profile />)}
           </ProtectedRoutes>
         ),
       },
@@ -172,7 +172,7 @@ const App = createBrowserRouter([
         path: "/my-orders",
         element: (
           <ProtectedRoutes allowedRoles={[ROLES.CUSTOMER]}>
-            <MyOrders />
+            {withSuspense(<MyOrders />)}
           </ProtectedRoutes>
         ),
       },
@@ -181,7 +181,7 @@ const App = createBrowserRouter([
         path: "order/:orderId",
         element: (
           <ProtectedRoutes allowedRoles={[ROLES.CUSTOMER]}>
-            <OrderDetail />
+            {withSuspense(<OrderDetail />)}
           </ProtectedRoutes>
         ),
       },
@@ -190,7 +190,7 @@ const App = createBrowserRouter([
         path: "/wishlist",
         element: (
           <ProtectedRoutes>
-            <Wishlist />
+            {withSuspense(<Wishlist />)}
           </ProtectedRoutes>
         ),
       },
@@ -199,7 +199,7 @@ const App = createBrowserRouter([
         path: "/track/:orderId",
         element: (
           <ProtectedRoutes allowedRoles={[ROLES.CUSTOMER]}>
-            <OrderTrack />
+            {withSuspense(<OrderTrack />)}
           </ProtectedRoutes>
         ),
       },

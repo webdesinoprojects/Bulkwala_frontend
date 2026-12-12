@@ -8,21 +8,34 @@ import {
   updateBannerPrioritiesService,
 } from "@/services/banner.service";
 
+// The home page, both banner sliders and the promo section all ask for the
+// active banners at the same time; share one request instead of sending four.
+let activeBannersRequest = null;
+
 export const useBannerStore = create((set, get) => ({
   banners: [],
   isLoading: false,
+  // false until the first active-banners request has finished (ok or not), so
+  // sliders can keep their space reserved instead of popping in later.
+  bannersLoaded: false,
 
   fetchactiveBanners: async () => {
+    if (activeBannersRequest) return activeBannersRequest;
     set({ isLoading: true });
-    try {
-      const data = await getActiveBannersService();
-      set({ banners: data, isLoading: false });
-    } catch (err) {
-      if (process.env.NODE_ENV === "development") {
-        console.error("Failed to fetch banners:", err);
+    activeBannersRequest = (async () => {
+      try {
+        const data = await getActiveBannersService();
+        set({ banners: data, isLoading: false, bannersLoaded: true });
+      } catch (err) {
+        if (process.env.NODE_ENV === "development") {
+          console.error("Failed to fetch banners:", err);
+        }
+        set({ isLoading: false, bannersLoaded: true });
+      } finally {
+        activeBannersRequest = null;
       }
-      set({ isLoading: false });
-    }
+    })();
+    return activeBannersRequest;
   },
 
   uploadBanner: async (formData) => {

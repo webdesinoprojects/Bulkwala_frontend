@@ -163,7 +163,7 @@ export default function Footer() {
           <img
             width="48"
             height="20"
-            src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Rupay-Logo.png/960px-Rupay-Logo.png?20200811062726"
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Rupay-Logo.png/250px-Rupay-Logo.png"
             loading="lazy"
             alt="Rupay"
             className="h-4 sm:h-5 w-10 sm:w-12 object-cover"
