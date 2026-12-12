@@ -13,6 +13,7 @@ import {
   listNames,
   listingDescription,
   listingTitle,
+  seoProductName,
   toTitleCase,
 } from "@/lib/seo";
 import { optimizeImage } from "@/lib/image";
@@ -192,7 +193,7 @@ export default function CategoryPage({ type = "category" }) {
                 "@type": "ListItem",
                 position: (page - 1) * PAGE_SIZE + index + 1,
                 url: absoluteUrl(`/product/${product.slug}`),
-                name: toTitleCase(product.title),
+                name: seoProductName(product),
               })),
             },
           ]

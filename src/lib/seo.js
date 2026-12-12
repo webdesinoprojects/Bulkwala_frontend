@@ -33,6 +33,22 @@ export function cleanText(text = "") {
     .trim();
 }
 
+// Supplier brand kept out of search-facing text (titles, descriptions, schema).
+// The visible product name on the page is left as it is in the database.
+const HIDDEN_BRAND = /(?:\b(?:by|from)\s+)?\bcyfty\b(?:['’]s)?/gi;
+
+export function stripBrand(text = "") {
+  return cleanText(String(text ?? "").replace(HIDDEN_BRAND, " ").replace(/\*+/g, ""))
+    .replace(/\s+([,.;:!?])/g, "$1")
+    .replace(/([,;:])(?:\s*[,;:])+/g, "$1")
+    .replace(/^[\s,.;:|–-]+/, "")
+    .trim();
+}
+
+export function seoProductName(product) {
+  return stripBrand(toTitleCase(product?.title)) || "Product";
+}
+
 // Cut text at a word boundary so it fits within max characters.
 export function truncate(text = "", max = DESCRIPTION_MAX) {
   const clean = cleanText(text);
@@ -84,7 +100,7 @@ export function getSellingPrice(product) {
 export function productTitle(product) {
   // Names often end in a feature list ("... S26 Ultra | Soft Lining | Slim"):
   // the part before the first " | " names the product.
-  const name = toTitleCase(product?.title).split(/\s+\|\s+/)[0];
+  const name = seoProductName(product).split(/\s+\|\s+/)[0];
   const longSuffix = ` – Wholesale Price | ${SITE_NAME}`;
   if (name.length + longSuffix.length <= TITLE_MAX) return `${name}${longSuffix}`;
 
@@ -102,12 +118,12 @@ export function productTitle(product) {
 }
 
 export function productDescription(product) {
-  const name = toTitleCase(product?.title);
+  const name = seoProductName(product);
   const price = getSellingPrice(product);
   const lead = price
     ? `Buy ${name} at wholesale price ₹${price} on ${SITE_NAME}.`
     : `Buy ${name} at wholesale price on ${SITE_NAME}.`;
-  const detail = cleanText(product?.description);
+  const detail = stripBrand(product?.description);
   return truncate(detail ? `${lead} ${detail}` : `${lead} Bulk orders, fast delivery across India.`);
 }
 
@@ -190,10 +206,10 @@ export function productJsonLd(product) {
   const data = {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: toTitleCase(product.title),
+    name: seoProductName(product),
     url,
     image: images.length ? images : [LOGO_URL],
-    description: truncate(product.description || product.title, 500),
+    description: truncate(stripBrand(product.description) || seoProductName(product), 500),
     offers: {
       "@type": "Offer",
       url,
@@ -208,10 +224,8 @@ export function productJsonLd(product) {
     },
   };
 
-  if (product.sku) data.sku = product.sku;
-  if (product.manufacturerName) {
-    data.brand = { "@type": "Brand", name: product.manufacturerName };
-  }
+  // SKUs like "Cyftytemp030" carry the supplier brand: leave those out.
+  if (product.sku && !/cyfty/i.test(product.sku)) data.sku = product.sku;
   if (product.category?.name) data.category = product.category.name;
 
   // Only real reviews: AggregateRating is added once reviews exist.

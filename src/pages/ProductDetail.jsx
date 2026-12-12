@@ -29,6 +29,7 @@ import {
   productDescription,
   productJsonLd,
   productTitle,
+  seoProductName,
   toTitleCase,
 } from "@/lib/seo";
 import { optimizeImage } from "@/lib/image";
@@ -193,7 +194,7 @@ const ProductDetail = () => {
               },
             ]
           : []),
-        { name: displayTitle, path: productPath },
+        { name: seoProductName(product), path: productPath },
       ]),
     ],
   };
