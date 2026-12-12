@@ -4,6 +4,7 @@ Allow: /
 # Private, account and checkout pages (these also send noindex)
 Disallow: /admin
 Disallow: /seller
+Disallow: /become-seller
 Disallow: /cart
 Disallow: /payment
 Disallow: /order-success

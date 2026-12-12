@@ -6,6 +6,7 @@ export const LOGO_URL = `${SITE_URL}/assets/logo.png`;
 
 const TITLE_MAX = 60;
 const DESCRIPTION_MAX = 155;
+const DESCRIPTION_MIN = 120;
 
 export const ORGANIZATION = {
   name: SITE_NAME,
@@ -27,7 +28,7 @@ export function absoluteUrl(path = "/") {
 
 // Collapse whitespace and strip any HTML tags from free text.
 export function cleanText(text = "") {
-  return String(text)
+  return String(text ?? "")
     .replace(/<[^>]*>/g, " ")
     .replace(/\s+/g, " ")
     .trim();
@@ -124,7 +125,18 @@ export function productDescription(product) {
     ? `Buy ${name} at wholesale price ₹${price} on ${SITE_NAME}.`
     : `Buy ${name} at wholesale price on ${SITE_NAME}.`;
   const detail = stripBrand(product?.description);
-  return truncate(detail ? `${lead} ${detail}` : `${lead} Bulk orders, fast delivery across India.`);
+  // Short product copy: pad with general wholesale facts so the description
+  // still reaches DESCRIPTION_MIN characters.
+  const fillers = [
+    "Bulk orders for retailers and mobile shops, with fast delivery across India.",
+    "Shop wholesale mobile accessories at Bulkwala.",
+  ];
+  let text = detail ? `${lead} ${detail}` : lead;
+  for (const filler of fillers) {
+    if (text.length >= DESCRIPTION_MIN) break;
+    text = `${text} ${filler}`;
+  }
+  return truncate(text);
 }
 
 export function listNames(names) {
@@ -133,7 +145,8 @@ export function listNames(names) {
 }
 
 // Title for category/subcategory listing pages (max 60 characters).
-export function listingTitle(name, page = 1) {
+export function listingTitle(rawName, page = 1) {
+  const name = stripBrand(rawName) || "Mobile Accessories";
   const suffix = ` | ${SITE_NAME}`;
   const options =
     page > 1
@@ -149,7 +162,9 @@ export function listingTitle(name, page = 1) {
 }
 
 // Meta description for listing pages (120-155 characters).
-export function listingDescription(name, childNames = []) {
+export function listingDescription(rawName, rawChildNames = []) {
+  const name = stripBrand(rawName) || "Mobile Accessories";
+  const childNames = rawChildNames.map((child) => stripBrand(child)).filter(Boolean);
   const parts = [`Buy ${name} in bulk at wholesale prices on ${SITE_NAME}.`];
   if (childNames.length) parts.push(`Shop ${listNames(childNames.slice(0, 4))}.`);
   parts.push("Quality stock for retailers and mobile shops, with fast delivery across India.");
@@ -194,7 +209,7 @@ export function breadcrumbJsonLd(items) {
     itemListElement: items.map((item, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      name: item.name,
+      name: stripBrand(item.name) || SITE_NAME,
       item: absoluteUrl(item.path),
     })),
   };
@@ -226,7 +241,8 @@ export function productJsonLd(product) {
 
   // SKUs like "Cyftytemp030" carry the supplier brand: leave those out.
   if (product.sku && !/cyfty/i.test(product.sku)) data.sku = product.sku;
-  if (product.category?.name) data.category = product.category.name;
+  const categoryName = stripBrand(product.category?.name);
+  if (categoryName) data.category = categoryName;
 
   // Only real reviews: AggregateRating is added once reviews exist.
   const reviewCount = Number(product.totalReviews) || 0;

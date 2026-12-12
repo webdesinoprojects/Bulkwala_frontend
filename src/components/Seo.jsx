@@ -18,6 +18,12 @@ function setMeta(attribute, key, content) {
 function setCanonical(href) {
   let element = document.head.querySelector('link[rel="canonical"]');
 
+  // noindex pages get no canonical (same as the backend renderer)
+  if (!href) {
+    element?.remove();
+    return;
+  }
+
   if (!element) {
     element = document.createElement("link");
     element.setAttribute("rel", "canonical");
@@ -91,7 +97,7 @@ export default function Seo({
       image ? "summary_large_image" : "summary"
     );
     setMeta("name", "twitter:image", imageUrl);
-    setCanonical(canonicalUrl);
+    setCanonical(robots.includes("noindex") ? null : canonicalUrl);
     setJsonLd(jsonLd);
     // jsonLdKey stands in for jsonLd so a new object with equal content
     // does not re-run the effect on every render.

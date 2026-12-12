@@ -52,7 +52,10 @@ function pageHref(basePath, page) {
 export default function CategoryPage({ type = "category" }) {
   const { slug } = useParams();
   const [searchParams] = useSearchParams();
-  const page = Math.max(1, Number.parseInt(searchParams.get("page"), 10) || 1);
+  // Same rule as the backend renderer: only whole positive integers are pages.
+  const rawPage = searchParams.get("page");
+  const invalidPage = rawPage !== null && !/^[1-9]\d*$/.test(rawPage);
+  const page = rawPage === null || invalidPage ? 1 : Number(rawPage);
 
   const [entity, setEntity] = useState(null);
   const [entityStatus, setEntityStatus] = useState("loading"); // loading | ready | notfound | error
@@ -119,7 +122,7 @@ export default function CategoryPage({ type = "category" }) {
     };
   }, [entity, page, isSubcategory]);
 
-  if (entityStatus === "notfound") return <NotFound />;
+  if (invalidPage || entityStatus === "notfound") return <NotFound />;
 
   if (entityStatus === "loading") {
     return (

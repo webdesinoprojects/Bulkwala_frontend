@@ -1,7 +1,7 @@
 import { useLocation } from "react-router-dom";
 import Seo from "./Seo";
 import { SITE_NAME } from "@/lib/seo";
-import { privateRoutePrefixes, staticPageSeo } from "@/lib/seoContent";
+import { privateRoutePrefixes, seoContent, staticPageSeo } from "@/lib/seoContent";
 
 function normalizePath(pathname) {
   const lower = pathname.toLowerCase();
@@ -27,7 +27,13 @@ export default function RouteSeo() {
     prefix.endsWith("/") ? path.startsWith(prefix) : path === prefix || path.startsWith(`${prefix}/`)
   );
   if (isPrivate) {
-    return <Seo title={SITE_NAME} robots="noindex, nofollow" />;
+    return (
+      <Seo
+        title={SITE_NAME}
+        description={seoContent.home.description}
+        robots="noindex, nofollow"
+      />
+    );
   }
 
   return null;
